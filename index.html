@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><meta name="description" content="Bihar Jamin Seva M Yadav - सरकारी भूमि सेवाओं के आधिकारिक लिंक">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png"><title>Bihar Jamin Seva M Yadav</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#17211b;background:#f3f7f3}*{box-sizing:border-box}body{margin:0}.top{background:#14532d;color:white;padding:25px 18px 22px}.top h1{font-size:23px;margin:0 0 6px}.top p{margin:0;opacity:.9;font-size:14px}.wrap{max-width:720px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:white;border:1px solid #dce8de;border-radius:15px;padding:17px 14px;min-height:128px;text-decoration:none;color:inherit;box-shadow:0 2px 8px #163b2110}.tile .ico{font-size:29px}.tile h2{font-size:17px;margin:8px 0 4px}.tile p{font-size:13px;color:#5b6a60;margin:0;line-height:1.45}.section{background:white;border:1px solid #dce8de;border-radius:15px;padding:16px;margin-top:15px}.section h2{font-size:18px;margin:0 0 8px}.btn{display:inline-block;border:0;border-radius:10px;padding:11px 14px;background:#166534;color:white;font-weight:600;text-decoration:none;font-size:14px;cursor:pointer;margin:5px 4px 0 0}.btn.secondary{background:#e7f2e9;color:#14532d}.hint{font-size:13px;color:#5b6a60;line-height:1.55}.doc{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8eee8;padding:10px 0;gap:8px}.doc button{background:#e7f2e9;color:#14532d;border:0;border-radius:8px;padding:8px 10px}.foot{text-align:center;color:#647269;font-size:12px;padding:18px 0}.fileinput{display:none}@media(max-width:370px){.grid{grid-template-columns:1fr}}
+
+.workspace{background:white;border:1px solid #dce8de;border-radius:15px;padding:16px;margin-top:15px}
+.workspace h2{font-size:18px;margin:0 0 8px}.tools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tools button,.tools label{border:0;border-radius:9px;padding:9px 11px;background:#e7f2e9;color:#14532d;font-weight:600;font-size:13px;cursor:pointer}
+.tools button.active{background:#166534;color:white}.workspace input,.workspace select{max-width:100%;padding:9px;border:1px solid #cbd8ce;border-radius:8px;margin:4px}
+.canvasbox{width:100%;overflow:hidden;border:1px solid #cbd8ce;border-radius:10px;background:#f4f6f4;touch-action:pan-y}
+#plotCanvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.status{font-size:13px;line-height:1.55;color:#526257;background:#f2f7f2;border-radius:9px;padding:10px;margin-top:9px}
+.small{font-size:12px;color:#647269}.toolrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+</style></head>
+<body><header class="top"><div class="wrap"><h1>🌿 Bihar Jamin Seva M Yadav</h1><p>बिहार की जमीन संबंधी सरकारी सेवाओं के लिंक एक जगह</p></div></header>
+<main class="wrap">
+<section class="section" id="installBox" style="margin-top:0">
+<h2>📲 ऐप इंस्टॉल करें</h2>
+<p class="hint" id="installHint">यदि Chrome ऐप इंस्टॉल करने की अनुमति देता है, तो नीचे बटन दिखाई देगा।</p>
+<button class="btn" id="installAppBtn" type="button" hidden>ऐप इंस्टॉल करें</button>
+</section><div class="grid">
+<a class="tile" href="https://bhunaksha.bihar.gov.in/10/index.jsp" target="_blank" rel="noopener"><div class="ico">🗺️</div><h2>भू-नक्शा</h2><p>सरकारी भू-नक्शा पोर्टल खोलें</p></a>
+<a class="tile" href="https://emutation.bihar.gov.in/biharbhumidemo/Default" target="_blank" rel="noopener"><div class="ico">📜</div><h2>जमाबंदी</h2><p>बिहार भूमि पोर्टल पर जमाबंदी देखें</p></a>
+<a class="tile" href="https://bhumijankari.bihar.gov.in/" target="_blank" rel="noopener"><div class="ico">🔎</div><h2>Advance Search</h2><p>भूमि जानकारी की सरकारी वेबसाइट खोलें</p></a>
+<button class="tile" type="button" onclick="document.getElementById('docs').scrollIntoView({behavior:'smooth'})"><div class="ico">📥</div><h2>मेरे डाउनलोड</h2><p>अपने चुने हुए PDF और दस्तावेज़ यहाँ रखें</p></button>
+</div>
+
+<section class="workspace" id="plotTools">
+<h2>📐 Plot Meter – जमीन मापने का उन्नत टूल</h2>
+<p class="hint">अपना भू-नक्शा या जमीन की फोटो चुनें। स्क्रीन पर बिंदु लगाकर दूरी, क्षेत्रफल, बँटवारा और नक्शा मिलान करें। सही मीटर माप के लिए पहले ज्ञात दूरी से स्केल सेट करें।</p>
+<div class="tools" id="modeButtons"><button data-mode="distance" class="active">📏 दूरी</button><button data-mode="area">⬠ क्षेत्रफल</button><button data-mode="split">✂️ बँटवारा</button><button data-mode="marker">📍 मार्कर</button><button data-mode="boundary">📐 सीमा बनाएं</button></div>
+<div class="toolrow"><label class="btn secondary" for="baseImage">मुख्य नक्शा चुनें</label><input id="baseImage" type="file" accept="image/*" hidden><label class="btn secondary" for="overlayImage">दूसरा नक्शा मिलाएं</label><input id="overlayImage" type="file" accept="image/*" hidden><button class="btn secondary" id="exportImage">नक्शा सेव करें</button><button class="btn secondary" id="undoPoint">पीछे</button><button class="btn secondary" id="clearPoints">साफ करें</button></div>
+<div class="toolrow"><label>मिलान पारदर्शिता <input id="opacity" type="range" min="0" max="100" value="45"></label><label>स्केल दूरी (मीटर) <input id="knownMeters" type="number" min="0.001" step="any" placeholder="जैसे 10" style="width:90px"></label><button class="btn" id="calibrate">स्केल सेट करें</button></div>
+<div class="canvasbox"><canvas id="plotCanvas" width="900" height="620"></canvas></div>
+<div class="status" id="plotStatus">मुख्य नक्शा चुनें। दूरी के लिए दो बिंदु लगाएं; क्षेत्रफल के लिए जमीन की सीमा पर कम-से-कम 3 बिंदु लगाएं।</div>
+<div class="toolrow"><button class="btn" id="finishShape">आकृति पूरी करें</button><button class="btn secondary" id="splitLength">लंबाई की दिशा में बराबर</button><button class="btn secondary" id="splitWidth">चौड़ाई की दिशा में बराबर</button><button class="btn secondary" id="mergeShapes">आकृतियाँ जोड़ें</button></div>
+<p class="small">ध्यान दें: यह फोटो/नक्शे पर आधारित मापन है। बिना सही स्केल/जियो-रेफरेंस के सरकारी भू-अभिलेख या कानूनी सीमांकन का विकल्प नहीं है। नक्शे में विकृति होने पर परिणाम बदल सकता है।</p>
+</section>
+<section class="section" id="docs"><h2>📥 मेरे डाउनलोड</h2><p class="hint">सरकारी वेबसाइट से डाउनलोड की गई PDF या तस्वीर यहाँ चुनकर जोड़ें। चुनी हुई फाइलें इसी ब्राउज़र में इस डिवाइस पर रहेंगी; दूसरे मोबाइल में अपने-आप नहीं दिखेंगी।</p><input class="fileinput" id="filePicker" type="file" accept=".pdf,image/*,.txt,.doc,.docx" multiple><button class="btn" onclick="document.getElementById('filePicker').click()">+ दस्तावेज़ जोड़ें</button><div id="fileList" class="hint" style="margin-top:10px">अभी कोई दस्तावेज़ नहीं जोड़ा गया है।</div></section>
+<section class="section"><h2>ℹ️ जरूरी सूचना</h2><p class="hint">यह स्वतंत्र सुविधा ऐप है, बिहार सरकार की आधिकारिक वेबसाइट नहीं। सरकारी पोर्टल के लिंक खुलते हैं; रिकॉर्ड और डाउनलोड की उपलब्धता संबंधित सरकारी वेबसाइट पर निर्भर करती है। किसी भी भुगतान या निजी जानकारी देने से पहले वेबसाइट का पता जाँच लें।</p></section>
+<div class="foot">Bihar Jamin Seva M Yadav · अनौपचारिक सुविधा ऐप</div></main>
+<script>
+const DB='bjsmyadav_docs_v1';let db;
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
+function reqP(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function render(){const el=document.getElementById('fileList');try{await openDB();const tx=db.transaction('files','readonly');const files=await reqP(tx.objectStore('files').getAll());el.innerHTML='';if(!files.length){el.textContent='अभी कोई दस्तावेज़ नहीं जोड़ा गया है।';return}for(const f of files){const row=document.createElement('div');row.className='doc';const name=document.createElement('span');name.textContent=f.name;const actions=document.createElement('span');const open=document.createElement('button');open.textContent='खोलें';open.onclick=()=>{const u=URL.createObjectURL(f.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)};const del=document.createElement('button');del.textContent='हटाएँ';del.onclick=async()=>{await reqP(db.transaction('files','readwrite').objectStore('files').delete(f.id));render()};actions.append(open,del);row.append(name,actions);el.append(row)}}catch(e){el.textContent='इस ब्राउज़र में दस्तावेज़ संग्रह उपलब्ध नहीं हो पाया।'}}
+document.getElementById('filePicker').addEventListener('change',async e=>{await openDB();for(const file of e.target.files){await reqP(db.transaction('files','readwrite').objectStore('files').add({name:file.name,blob:file,added:Date.now()}))}e.target.value='';render()});render();
+
+(()=>{const c=document.getElementById('plotCanvas'),ctx=c.getContext('2d'),status=document.getElementById('plotStatus');let bg=null,over=null,opacity=.45,mode='distance',points=[],shapes=[],markers=[],scale=null,calibrate=false,calPts=[];
+function draw(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#f4f6f4';ctx.fillRect(0,0,c.width,c.height);if(bg){let r=Math.min(c.width/bg.width,c.height/bg.height),w=bg.width*r,h=bg.height*r;ctx.drawImage(bg,(c.width-w)/2,(c.height-h)/2,w,h)}if(over){ctx.save();ctx.globalAlpha=opacity;let r=Math.min(c.width/over.width,c.height/over.height),w=over.width*r,h=over.height*r;ctx.drawImage(over,(c.width-w)/2,(c.height-h)/2,w,h);ctx.restore()}shapes.forEach(p=>{if(p.length<2)return;ctx.beginPath();p.forEach((q,j)=>j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fillStyle='rgba(22,101,52,.12)';ctx.fill();ctx.strokeStyle='#16803d';ctx.lineWidth=3;ctx.stroke()});if(points.length){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));if(['area','boundary','split'].includes(mode))ctx.closePath();ctx.strokeStyle='#0879c9';ctx.lineWidth=3;ctx.stroke()}points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle='#0879c9';ctx.fill();ctx.fillStyle='white';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(i+1,p.x,p.y+4)});markers.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,10,0,Math.PI*2);ctx.fillStyle='#d97706';ctx.fill();ctx.fillStyle='#111';ctx.fillText('M'+(i+1),p.x+18,p.y-12)});if(calPts.length===2){ctx.beginPath();ctx.moveTo(calPts[0].x,calPts[0].y);ctx.lineTo(calPts[1].x,calPts[1].y);ctx.strokeStyle='#dc2626';ctx.lineWidth=4;ctx.stroke()}}
+function pos(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}function area(p){let a=0;for(let i=0;i<p.length;i++){let q=p[i],n=p[(i+1)%p.length];a+=q.x*n.y-n.x*q.y}return Math.abs(a/2)}
+function result(){if(mode==='distance'&&points.length>=2){let px=0;for(let i=1;i<points.length;i++)px+=dist(points[i-1],points[i]);status.textContent=scale?`कुल दूरी: ${(px*scale).toFixed(2)} मीटर`:`कुल दूरी: ${px.toFixed(1)} पिक्सेल। मीटर के लिए स्केल सेट करें।`}else if(['area','boundary','split'].includes(mode)&&points.length>=3){let a=area(points);status.textContent=scale?`क्षेत्रफल: ${(a*scale*scale).toFixed(2)} वर्ग मीटर | ${(a*scale*scale/40.4686).toFixed(2)} डिसमिल`:`सीमा तैयार: ${a.toFixed(0)} वर्ग पिक्सेल। स्केल सेट करें।`}else status.textContent=mode==='marker'?`मार्कर: ${markers.length}`:'नक्शे पर बिंदु लगाएं।'}
+c.addEventListener('click',e=>{let p=pos(e);if(calibrate){calPts.push(p);if(calPts.length===2){let m=Number(document.getElementById('knownMeters').value);if(m>0){scale=m/dist(calPts[0],calPts[1]);status.textContent=`स्केल सेट: 1 पिक्सेल = ${scale.toFixed(5)} मीटर`;calibrate=false}else status.textContent='ज्ञात दूरी मीटर में भरें।'}draw();return}if(mode==='marker'){markers.push(p);draw();result();return}points.push(p);draw();result()});
+document.querySelectorAll('#modeButtons button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('#modeButtons button').forEach(x=>x.classList.toggle('active',x===b));points=[];draw();status.textContent=b.textContent+' मोड चालू है।'});
+document.getElementById('calibrate').onclick=()=>{calPts=[];calibrate=true;status.textContent='ज्ञात दूरी के दोनों सिरों पर टैप करें।'};
+document.getElementById('opacity').oninput=e=>{opacity=Number(e.target.value)/100;draw()};
+function load(f,cb){if(!f)return;let u=URL.createObjectURL(f),im=new Image();im.onload=()=>{cb(im);URL.revokeObjectURL(u)};im.src=u}
+document.getElementById('baseImage').onchange=e=>load(e.target.files[0],im=>{bg=im;points=[];shapes=[];draw();status.textContent='मुख्य नक्शा लोड हुआ।'});document.getElementById('overlayImage').onchange=e=>load(e.target.files[0],im=>{over=im;draw();status.textContent='दूसरा नक्शा ओवरले हुआ; पारदर्शिता बदलें।'});
+document.getElementById('undoPoint').onclick=()=>{if(points.length)points.pop();else markers.pop();draw();result()};document.getElementById('clearPoints').onclick=()=>{points=[];markers=[];shapes=[];calPts=[];draw();status.textContent='ड्राइंग साफ हुई।'};
+document.getElementById('finishShape').onclick=()=>{if(points.length>=3){shapes.push(points.slice());points=[];draw();status.textContent='आकृति सेव हुई।'}else status.textContent='कम-से-कम 3 बिंदु लगाएं।'};
+
+function clipPolygon(poly,axis,cut,keepLess){
+ const out=[]; if(!poly.length)return out;
+ const val=p=>p[axis];
+ for(let i=0;i<poly.length;i++){
+  const a=poly[i],b=poly[(i+1)%poly.length],ain=keepLess?val(a)<=cut:val(a)>=cut,bin=keepLess?val(b)<=cut:val(b)>=cut;
+  if(ain&&bin)out.push({...b});
+  else if(ain&&!bin){let t=(cut-val(a))/(val(b)-val(a));out.push({x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)})}
+  else if(!ain&&bin){let t=(cut-val(a))/(val(b)-val(a));out.push({x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)});out.push({...b})}
+ }
+ return out;
+}
+function equalAreaSplit(axis,label){
+ if(points.length<3){status.textContent='पहले जमीन की पूरी सीमा पर कम-से-कम 3 बिंदु लगाएं।';return}
+ const poly=points.slice(),total=area(poly),vals=poly.map(p=>p[axis]);let lo=Math.min(...vals),hi=Math.max(...vals);
+ for(let k=0;k<60;k++){let mid=(lo+hi)/2,part=clipPolygon(poly,axis,mid,true),a=area(part);if(a<total/2)lo=mid;else hi=mid}
+ const cut=(lo+hi)/2,one=clipPolygon(poly,axis,cut,true),two=clipPolygon(poly,axis,cut,false);
+ if(one.length<3||two.length<3){status.textContent='इस दिशा में बराबर बँटवारा संभव नहीं बन पाया। दूसरी दिशा आजमाएं।';return}
+ shapes.push(one,two);points=[];draw();
+ let a1=area(one),a2=area(two),unit=scale?` | हिस्सा 1: ${(a1*scale*scale).toFixed(2)} वर्ग मीटर, हिस्सा 2: ${(a2*scale*scale).toFixed(2)} वर्ग मीटर`:'';
+ status.textContent=`${label} में बराबर क्षेत्रफल का विभाजन बनाया गया। दोनों हिस्सों का अनुपात लगभग 50:50${unit}। कृपया नक्शे की दिशा और सीमाओं की जाँच करें।`;
+}
+document.getElementById('splitLength').onclick=()=>equalAreaSplit('x','लंबाई की दिशा');
+document.getElementById('splitWidth').onclick=()=>equalAreaSplit('y','चौड़ाई की दिशा');
+
+document.getElementById('mergeShapes').onclick=()=>{if(shapes.length<2){status.textContent='दो आकृतियाँ बनाएं।';return}let pts=shapes.flat(),xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);shapes=[ [{x:minX,y:minY},{x:maxX,y:minY},{x:maxX,y:maxY},{x:minX,y:maxY}] ];draw();status.textContent='चुनी आकृतियों के बाहरी आयत का संयुक्त क्षेत्र बनाया गया।'};
+document.getElementById('exportImage').onclick=()=>{let a=document.createElement('a');a.download='Bihar-Jamin-Map.png';a.href=c.toDataURL('image/png');a.click()};draw()})();
+
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('installAppBtn');
+const installHint = document.getElementById('installHint');
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.hidden = false;
+  if (installHint) installHint.textContent = 'ऐप इंस्टॉल करने के लिए नीचे बटन दबाएँ।';
+});
+if (installButton) installButton.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    if (installHint) installHint.textContent = 'Chrome में ⋮ खोलकर “इंस्टॉल” चुनें। यदि कुछ न हो, तो Chrome अपडेट करके दोबारा कोशिश करें।';
+    return;
+  }
+  installButton.disabled = true;
+  try {
+    await deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (installHint) installHint.textContent = choice.outcome === 'accepted' ? 'ऐप इंस्टॉल हो रहा है।' : 'इंस्टॉलेशन रद्द हुआ। आप बाद में फिर कोशिश कर सकते हैं।';
+  } catch (error) {
+    if (installHint) installHint.textContent = 'इंस्टॉल नहीं हो पाया। Chrome को बंद करके फिर खोलें।';
+  } finally {
+    deferredInstallPrompt = null;
+    installButton.disabled = false;
+    installButton.hidden = true;
+  }
+});
+window.addEventListener('appinstalled', () => {
+  if (installHint) installHint.textContent = 'Bihar Jamin Seva M Yadav ऐप इंस्टॉल हो गया है।';
+  if (installButton) installButton.hidden = true;
+});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(error => console.error('Service worker registration failed:', error)));
+}
+</script></body></html>
