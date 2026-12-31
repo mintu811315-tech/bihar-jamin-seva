@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Bihar Jamin Seva M Yadav",
+  "name": "Bihar Jamin Seva – Mintu Kumar",
   "short_name": "Jamin Seva",
-  "description": "बिहार की जमीन संबंधी सरकारी सेवाओं के लिंक एक जगह",
+  "description": "बिहार की जमीन संबंधी सरकारी सेवाओं के लिंक और उपयोगी सुविधाएँ",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
