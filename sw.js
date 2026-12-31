@@ -1,9 +1,8 @@
-const CACHE_NAME = 'bjsmyadav-pwa-v6';
+const CACHE_NAME = 'bjsmintu-pwa-v7';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Cache each file independently so one optional asset cannot cancel SW installation.
     await Promise.all(APP_FILES.map(async path => {
       try { await cache.add(new Request(path, {cache: 'reload'})); }
       catch (error) { console.warn('Pre-cache skipped:', path, error); }
@@ -14,7 +13,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith('bjsmyadav-') && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith('bjs') && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -27,7 +26,7 @@ self.addEventListener('fetch', event => {
       const response = await fetch(event.request);
       if (response && response.ok) {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(()=>{});
+        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
       }
       return response;
     } catch (error) {
